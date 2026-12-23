@@ -1,4 +1,4 @@
-namespace EczaneStokSatis
+﻿namespace EczaneStokSatis
 {
     /// <summary>
     /// Telefonun tarayıcısında açılan okuyucu sayfası. Kamerayı açar, kodu okur ve bilgisayara gönderir.
@@ -10,26 +10,26 @@ namespace EczaneStokSatis
         public const string Html = @"<!doctype html>
 <html lang='tr'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'>
-<meta name='theme-color' content='#004d40'>
-<title>Eczane - Telefon okuyucu</title>
+<meta name='theme-color' content='#a01820'>
+<title>Emir Eczanesi - Telefon okuyucu</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#004d40;color:#fff}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#a01820;color:#fff}
 header{padding:14px 16px 10px;font-weight:600;font-size:18px}
-header span{display:block;font-weight:400;font-size:13px;color:#b2dfdb;margin-top:2px}
+header span{display:block;font-weight:400;font-size:13px;color:#ffd6d6;margin-top:2px}
 #kutu{position:relative;margin:0 12px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:62vh;width:calc(100% - 24px)}
 video{width:100%;height:100%;object-fit:cover;display:block}
 #cerceve{position:absolute;left:14%;right:14%;top:24%;bottom:24%;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.28);transition:border-color .2s}
-#cerceve.ok{border-color:#69f0ae}#cerceve.hata{border-color:#ff8a80}
-#durum{margin:12px;padding:12px 14px;border-radius:10px;background:#fff;color:#212529;min-height:48px;font-size:16px;line-height:1.35;border-left:6px solid #80cbc4}
+#cerceve.ok{border-color:#69f0ae}#cerceve.hata{border-color:#ffd54f}
+#durum{margin:12px;padding:12px 14px;border-radius:10px;background:#fff;color:#212529;min-height:48px;font-size:16px;line-height:1.35;border-left:6px solid #ffabab}
 #durum.ok{border-left-color:#00a37a}#durum.hata{border-left-color:#c0392b}
 form{display:flex;gap:8px;margin:0 12px 10px}
 input{flex:1;min-width:0;padding:12px;font-size:16px;border-radius:8px;border:0}
-button{padding:12px 16px;font-size:16px;border:0;border-radius:8px;background:#80cbc4;color:#00332c;font-weight:600}
-small{display:block;margin:0 16px 18px;color:#b2dfdb;line-height:1.4}
+button{padding:12px 16px;font-size:16px;border:0;border-radius:8px;background:#fff;color:#a01820;font-weight:600}
+small{display:block;margin:0 16px 18px;color:#ffd6d6;line-height:1.4}
 </style></head>
 <body>
-<header>Eczane · Telefon okuyucu<span>Karekod, QR kod veya barkodu çerçeveye getirin</span></header>
+<header>Emir Eczanesi · Telefon okuyucu<span>Karekod, QR kod veya barkodu çerçeveye getirin</span></header>
 <div id='kutu'><video id='v' playsinline muted autoplay></video><div id='cerceve'></div></div>
 <div id='durum'>Kamera açılıyor…</div>
 <form id='f'><input id='elle' placeholder='Barkodu elle yazın' inputmode='numeric' autocomplete='off'><button>Gönder</button></form>

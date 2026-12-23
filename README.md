@@ -1,4 +1,4 @@
-# Eczane Stok ve Satış Sistemi
+# Emir Eczanesi — Stok ve Satış Sistemi
 
 C# Windows Forms ve SQLite ile yazılmış, ilaç stoğunu, son kullanma tarihlerini ve reçeteli/reçetesiz satışları yöneten uygulama.
 

@@ -12,11 +12,13 @@ namespace EczaneStokSatis
     /// <summary>Formlarda tekrar eden renkler, kontrol oluşturma ve mesaj kodları.</summary>
     internal static class Arayuz
     {
-        public static readonly Color Ana = Color.FromArgb(0, 105, 92);
-        public static readonly Color AnaKoyu = Color.FromArgb(0, 77, 64);
-        public static readonly Color AnaHover = Color.FromArgb(0, 128, 112);
-        public static readonly Color AnaAcik = Color.FromArgb(224, 242, 241);
-        public static readonly Color Zemin = Color.FromArgb(244, 246, 248);
+        public static readonly Color Ana = Color.FromArgb(198, 40, 40);
+        public static readonly Color AnaKoyu = Color.FromArgb(160, 24, 32);
+        public static readonly Color AnaHover = Color.FromArgb(220, 56, 56);
+        public static readonly Color AnaAcik = Color.FromArgb(253, 236, 236);
+        public static readonly Color Zemin = Color.FromArgb(247, 245, 245);
+        /// <summary>Tablo seçimi nötr gri: kırmızı/sarı uyarı satırlarıyla karışmasın.</summary>
+        public static readonly Color Secim = Color.FromArgb(228, 230, 234);
         public static readonly Color Kenar = Color.FromArgb(222, 226, 230);
         public static readonly Color Metin = Color.FromArgb(33, 37, 41);
         public static readonly Color Soluk = Color.FromArgb(108, 117, 125);
@@ -67,7 +69,7 @@ namespace EczaneStokSatis
             g.RowTemplate.Height = 30;
             g.DefaultCellStyle.ForeColor = Metin;
             g.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
-            g.DefaultCellStyle.SelectionBackColor = AnaAcik;
+            g.DefaultCellStyle.SelectionBackColor = Secim;
             g.DefaultCellStyle.SelectionForeColor = Metin;
             g.DefaultCellStyle.FormatProvider = Tr;
             g.DataBindingComplete += delegate { SayilariBicimle(g); };

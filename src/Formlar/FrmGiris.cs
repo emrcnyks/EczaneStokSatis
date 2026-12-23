@@ -11,7 +11,7 @@ namespace EczaneStokSatis
 
         public FrmGiris(EczaneServisi servis)
         {
-            Text = "Eczane Stok ve Satış - Giriş";
+            Text = "Emir Eczanesi - Giriş";
             ClientSize = new Size(780, 450);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -27,15 +27,15 @@ namespace EczaneStokSatis
             {
                 Graphics g = e.Graphics;
                 using (Font f = new Font(Arayuz.IkonFontu, 44f))
-                    TextRenderer.DrawText(g, Ikon.Ilac, f, new Point(40, 70), Color.FromArgb(128, 203, 196));
+                    TextRenderer.DrawText(g, Ikon.Ilac, f, new Point(40, 70), Color.White);
                 using (Font f = new Font("Segoe UI Semibold", 26f))
-                    TextRenderer.DrawText(g, "Eczane", f, new Point(36, 160), Color.White);
+                    TextRenderer.DrawText(g, "Emir Eczanesi", f, new Point(36, 160), Color.White);
                 using (Font f = new Font("Segoe UI", 13f))
-                    TextRenderer.DrawText(g, "Stok ve Satış Sistemi", f, new Point(40, 210), Color.FromArgb(205, 232, 228));
+                    TextRenderer.DrawText(g, "Stok ve Satış Sistemi", f, new Point(40, 210), Color.FromArgb(255, 222, 222));
                 string[] ozellikler = { "İlaç stoğu ve son kullanma takibi", "Reçeteli ve reçetesiz satış",
                                         "Sipariş, iade ve raporlar" };
                 for (int i = 0; i < ozellikler.Length; i++)
-                    TextRenderer.DrawText(g, "•  " + ozellikler[i], Arayuz.YaziTipi, new Point(40, 300 + i * 26), Color.FromArgb(178, 223, 219));
+                    TextRenderer.DrawText(g, "•  " + ozellikler[i], Arayuz.YaziTipi, new Point(40, 300 + i * 26), Color.FromArgb(255, 205, 205));
             };
 
             Label hosgeldin = Etiket("Hoş geldiniz", new Font("Segoe UI Semibold", 20f), Arayuz.Metin, 380, 64);

@@ -31,7 +31,7 @@ namespace EczaneStokSatis
             servis = s;
             kullanici = k;
             veriKlasoru = Path.GetDirectoryName(logDosyasi);
-            Text = "Eczane Stok ve Satış Sistemi";
+            Text = "Emir Eczanesi - Stok ve Satış";
             ClientSize = new Size(1320, 800);
             MinimumSize = new Size(1150, 700);
             StartPosition = FormStartPosition.CenterScreen;
@@ -115,10 +115,10 @@ namespace EczaneStokSatis
             marka.Paint += delegate(object o, PaintEventArgs e)
             {
                 using (Font f = new Font(Arayuz.IkonFontu, 20f))
-                    TextRenderer.DrawText(e.Graphics, Ikon.Ilac, f, new Point(16, 22), Color.FromArgb(128, 203, 196));
+                    TextRenderer.DrawText(e.Graphics, Ikon.Ilac, f, new Point(16, 22), Color.White);
                 using (Font f = new Font("Segoe UI Semibold", 14f))
-                    TextRenderer.DrawText(e.Graphics, "Eczane", f, new Point(56, 14), Color.White);
-                TextRenderer.DrawText(e.Graphics, "Stok ve Satış Sistemi", Arayuz.YaziTipi, new Point(57, 41), Color.FromArgb(178, 223, 219));
+                    TextRenderer.DrawText(e.Graphics, "Emir Eczanesi", f, new Point(56, 14), Color.White);
+                TextRenderer.DrawText(e.Graphics, "Stok ve Satış Sistemi", Arayuz.YaziTipi, new Point(57, 41), Color.FromArgb(255, 205, 205));
             };
 
             menu.Dock = DockStyle.Fill;
@@ -139,7 +139,7 @@ namespace EczaneStokSatis
             kisi.Text = kullanici.Ad + "\n" + kullanici.RolAdi;
             kisi.Paint += delegate(object o, PaintEventArgs e)
             {
-                using (Pen p = new Pen(Color.FromArgb(0, 105, 92))) e.Graphics.DrawLine(p, 14, 0, kisi.Width - 14, 0);
+                using (Pen p = new Pen(Arayuz.Ana)) e.Graphics.DrawLine(p, 14, 0, kisi.Width - 14, 0);
             };
             FlowLayoutPanel altMenu = new FlowLayoutPanel();
             altMenu.Dock = DockStyle.Fill;

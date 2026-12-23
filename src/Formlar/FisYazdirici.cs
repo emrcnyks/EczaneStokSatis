@@ -11,7 +11,7 @@ namespace EczaneStokSatis
     internal static class FisYazdirici
     {
         private const int Genislik = 315;          // 80 mm, 1/100 inç
-        private const string EczaneAdi = "ÖRNEK ECZANESİ";
+        private const string EczaneAdi = "EMİR ECZANESİ";
         private const string Adres = "Örnek Mah. Deneme Cad. No: 1";
 
         public static void Goster(EczaneServisi servis, int satisId)

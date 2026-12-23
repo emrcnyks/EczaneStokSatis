@@ -42,8 +42,8 @@ namespace EczaneStokSatis
             Color zemin, yazi;
             if (koyu)
             {
-                zemin = secili ? Color.FromArgb(0, 105, 92) : uzerinde ? Color.FromArgb(0, 92, 80) : Arayuz.AnaKoyu;
-                yazi = secili ? Color.White : Color.FromArgb(205, 232, 228);
+                zemin = secili ? Arayuz.Ana : uzerinde ? Color.FromArgb(178, 30, 38) : Arayuz.AnaKoyu;
+                yazi = secili ? Color.White : Color.FromArgb(255, 222, 222);
             }
             else
             {
@@ -52,7 +52,7 @@ namespace EczaneStokSatis
             }
             e.Graphics.Clear(zemin);
             if (secili)
-                using (SolidBrush b = new SolidBrush(koyu ? Color.FromArgb(128, 203, 196) : Arayuz.Ana))
+                using (SolidBrush b = new SolidBrush(koyu ? Color.White : Arayuz.Ana))
                     e.Graphics.FillRectangle(b, 0, 6, 4, Height - 12);
             TextRenderer.DrawText(e.Graphics, ikon, ikonFontu, new Rectangle(14, 0, 28, Height), yazi,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
