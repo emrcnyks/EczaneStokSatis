@@ -31,7 +31,9 @@ namespace EczaneStokSatis
             Islem(delegate
             {
                 baglanti.Betik(Kaynak("01_tablolar.sql"));
-                baglanti.Betik(Kaynak("02_ornek_veri.sql"));
+                // Windows'un SQLite'ında 'localtime' çalışmadığı için bugünün tarihi buradan verilir.
+                baglanti.Betik(Kaynak("02_ornek_veri.sql")
+                    .Replace("date('now'", "date('" + DateTime.Today.ToString("yyyy-MM-dd") + "'"));
                 KullaniciEkle("yonetici", "1234", "Yonetici");
                 KullaniciEkle("eczaci", "1234", "Eczaci");
                 KullaniciEkle("kalfa", "1234", "Kalfa");
