@@ -1,0 +1,7 @@
+digraph{graph[nodesep=.5,ranksep=.7];node[shape=record,fontname="DejaVu Sans",fontsize=10];edge[fontname="DejaVu Sans",fontsize=10];
+I[label="{Ilac|+ Barkod, Ad, EtkenMadde\l+ ListeFiyati : Fiyat\l+ Stok : Stok\l+ SonKullanma\l+ SepetAdedi\l|+ virtual SatisFiyatiHesapla() : Fiyat\l+ virtual SatisKontrol()\l+ StoktanDus() : bool\l}"];
+A[label="{ReceteliIlac|+ Recete : Recete\l|+ override SatisFiyatiHesapla()  (SGK)\l+ override SatisKontrol()  (reçete)\l}"];B[label="{ReceteSizIlac|+ KampanyaYuzde\l|+ override SatisFiyatiHesapla()  (kampanya)\l}"];
+F[label="{Fiyat|+ Kurus\l|+  -  *  \<  \>  ==  !=\l}"];S[label="{Stok|+ Miktar\l|+  -  \<  \>  ==  !=\l}"];
+R[label="{Recete|+ ReceteNo, Doktor, Tarih\l+ Hasta : Hasta\l+ Ilaclar\l|+ GecerliMi()\l}"];H[label="{Hasta|+ Ad, Tc, Telefon, SgkTuru\l|+ Hasta(ad, tc)\l+ Hasta(ad, tc, telefon, sgkTuru)\l}"];
+X[label="{«IDisposable»\nSatis|+ Sepet : List\<Ilac\>\l+ Toplam : Fiyat\l|+ ToplamHesapla(List\<Ilac\>)\l+ Dispose()\l~ Satis()\l}"];T[label="{Tedarikci|+ Ad, Telefon, Adres\l}"];
+I->A[dir=back,arrowtail=empty];I->B[dir=back,arrowtail=empty];X->I[label="1..*",arrowhead=vee];I->F[arrowhead=vee];I->S[arrowhead=vee];A->R[label="0..1",arrowhead=vee];R->H[label="1",arrowhead=vee];T->I[label="tedarik eder",style=dashed,arrowhead=vee];}

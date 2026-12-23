@@ -1,0 +1,6 @@
+digraph{graph[rankdir=LR,nodesep=.4,ranksep=.9];node[shape=record,fontname="DejaVu Sans",fontsize=10];edge[fontname="DejaVu Sans",fontsize=10];
+T[label="Tedarikciler|PK Id\lAd\lTelefon\lAdres\l"];I[label="Ilaclar|PK Id\lBarkod (tekil)\lAd\lEtkenMadde\lReceteli\lFiyatKurus\lKampanyaYuzde\lStokMiktari\lKritikStok\lSonKullanma\lFK TedarikciId\l"];
+H[label="Hastalar|PK Id\lAd\lTc (tekil)\lTelefon\lSgkTuru\l"];R[label="Receteler|PK Id\lReceteNo (tekil)\lFK HastaId\lDoktor\lTarih\lKullanildi\l"];
+RK[label="ReceteKalemleri|PK,FK ReceteId\lPK,FK IlacId\lAdet\l"];S[label="Satislar|PK Id\lTarih\lFK KullaniciId\lFK ReceteId (boş olabilir)\lToplamKurus\l"];
+SK[label="SatisKalemleri|PK Id\lFK SatisId\lFK IlacId\lAdet\lBirimFiyatKurus\l"];K[label="Kullanicilar|PK Id\lKullaniciAdi (tekil)\lSifreOzeti\lRol\l"];
+T->I[label="1 - N"];H->R[label="1 - N"];R->RK[label="1 - N"];I->RK[label="1 - N"];R->S[label="1 - 0..1"];K->S[label="1 - N"];S->SK[label="1 - N"];I->SK[label="1 - N"];}
