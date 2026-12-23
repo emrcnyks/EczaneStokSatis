@@ -14,6 +14,9 @@ namespace EczaneStokSatis
         public int KritikStok { get; private set; }
         public DateTime SonKullanma { get; private set; }
 
+        /// <summary>Depodan alış fiyatı. Kâr raporunda kullanılır; kurucuda zorunlu değildir.</summary>
+        public Fiyat AlisFiyati { get; set; }
+
         /// <summary>Satış sepetindeki adet.</summary>
         public int SepetAdedi { get; set; }
 
@@ -35,6 +38,7 @@ namespace EczaneStokSatis
             KritikStok = kritikStok;
             SonKullanma = sonKullanma.Date;
             SepetAdedi = 1;
+            AlisFiyati = new Fiyat(0);
         }
 
         /// <summary>Bir kutunun satış fiyatı. Türetilmiş sınıflar kendi indirimini uygular.</summary>

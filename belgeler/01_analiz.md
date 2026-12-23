@@ -8,7 +8,8 @@
 |---|---|---|---|
 | Satış, arama, hasta kaydı, raporlar | ✔ | ✔ | ✔ |
 | İlaç, tedarikçi ve reçete kaydı, stok girişi | ✔ | ✔ | |
-| Veritabanı yedeği alma | ✔ | | |
+| Sipariş verme, mal kabul, iade alma | ✔ | ✔ | |
+| Kullanıcı yönetimi, veritabanı yedeği alma | ✔ | | |
 
 ## Akış
 

@@ -13,7 +13,7 @@
 | 4:15 | `bin\veri\islem_log.txt` dosyasını aç | `using` ve `Dispose` |
 | 4:45 | Sefuroksim eklemeyi dene | `SktGecmisException` |
 | 5:15 | Raporlar: SKT ve günlük satış | Kırmızı/sarı renklendirme |
-| 6:00 | `bin\Testler.exe` çalıştır | 20 test |
+| 6:00 | `bin\Testler.exe` çalıştır | 32 test |
 
 ## Hazırlanılacak sorular
 - `virtual` / `override` olmasa `List<Ilac>` toplamı ne çıkardı?

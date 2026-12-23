@@ -25,7 +25,7 @@ C# (.NET Framework 4.8), Windows Forms ve SQLite. SQLite için Windows ile gelen
 | Operatör yükleme | `Fiyat`, `Stok` | `+ - < > == !=`; stok giriş ve çıkışı bu operatörlerle |
 | Özel istisna | `SktGecmisException`, `StokYetersizException`, `ReceteGerekliException` | `EczaneException` tabanından türer |
 | Yıkıcı ve `IDisposable` | `Satis`, `VeriTabani` | `using` bitince işlem logu yazılır, bağlantı kapanır |
-| Koleksiyon | `Satis`, `Recete` | `List<Ilac>`, `Dictionary<int, int>` |
+| Koleksiyon | `Satis`, `Recete`, `Siparis` | `List<Ilac>`, `Dictionary<int, int>`, `List<SiparisKalemi>` |
 
 ## 6. İş kuralları
 - Reçeteli ilaç yalnızca geçerli ve kullanılmamış reçeteyle, reçetede yazan adede kadar satılır.
@@ -33,9 +33,16 @@ C# (.NET Framework 4.8), Windows Forms ve SQLite. SQLite için Windows ile gelen
 - Süresi geçmiş ilacın nesnesi oluşturulamaz.
 - Bir reçete tek satışta kapanır; reçetedeki ilaçlar sonraya bırakılamaz.
 - Satış tek işlem içinde yapılır; hata olursa hiçbir kayıt değişmez.
+- İade yalnızca eczacı veya yönetici tarafından, satıştan sonraki 30 gün içinde alınır; ilaçlar stoğa döner, reçete yeniden kullanılabilir olur. İade edilen satış raporlara girmez.
+- Sipariş teslim alınınca kalemler stoğa girer ve ilacın alış fiyatı siparişteki fiyatla güncellenir.
+- Kâr = hastadan alınan + SGK'nın ödediği pay − alış fiyatı. SGK payı, reçeteli ilacın liste fiyatı ile hastanın ödediği arasındaki farktır.
+- Her stok değişikliği (satış, iade, stok girişi, sipariş teslimi) stok hareketlerine yazılır.
+
+## 6.1 Ek geliştirmeler
+Haftalık plan tamamlandıktan sonra eklenenler: ana sayfa (özet kartları, 14 günlük ciro grafiği), satış geçmişi, iade, fiş yazdırma, nakit/kart, tedarikçi siparişi ve mal kabul, stok hareketleri, kullanıcı yönetimi, dönem raporları ve CSV dışa aktarma, 90 günlük örnek satış verisi. Ayrıca telefon barkod/karekod okuyucu olarak kullanılabilir: program yerel ağda kendinden imzalı sertifikalı küçük bir HTTPS sunucusu açar, bağlantı adresini kendi yazdığımız QR kod üreticisiyle ekrana çizer; telefondan gelen GS1 karekodu çözülür (GTIN, seri, parti, SKT) ve SKT'si geçmiş kutu satışa alınmaz.
 
 ## 7. Ekran görüntüleri
-Görüntüler geliştirme ortamında (Mono) alınmıştır; Windows'ta pencere görünümü biraz farklıdır.
+Görüntüler ilk sürüme aittir ve geliştirme ortamında (Mono) alınmıştır; yeni arayüz bunlardan farklı görünür.
 
 | | |
 |---|---|
@@ -46,7 +53,7 @@ Görüntüler geliştirme ortamında (Mono) alınmıştır; Windows'ta pencere g
 | ![En çok satılan](ekran_goruntuleri/en_cok_satilan.png) En çok satılanlar | ![Tedarikçi](ekran_goruntuleri/tedarikci.png) Tedarikçi kaydı |
 
 ## 8. Test
-20 senaryonun tamamı geçti: [TEST_SENARYOSU.md](TEST_SENARYOSU.md)
+32 senaryonun tamamı geçti: [TEST_SENARYOSU.md](TEST_SENARYOSU.md)
 
 ## 9. Kapsam dışı
-İade, satış iptali, KDV ayrımı, aynı ilacın farklı partileri ve Medula/İTS bağlantısı yoktur.
+KDV ayrımı, aynı ilacın farklı partileri (lot bazlı SKT) ve Medula/İTS bağlantısı yoktur.

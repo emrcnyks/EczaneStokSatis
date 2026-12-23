@@ -1,4 +1,4 @@
-# Test senaryosu (20 madde)
+# Test senaryosu (32 madde)
 
 Testler `testler/TestProgrami.cs` içindedir. Her biri geçici ve boş bir veritabanında çalışır.
 
@@ -24,5 +24,17 @@ Testler `testler/TestProgrami.cs` içindedir. Her biri geçici ve boş bir verit
 | 18 | 30 günlük SKT raporu doğru ilaçları getirir | Geçti |
 | 19 | Ad, barkod ve etken maddeye göre arama (Türkçe harflerle) | Geçti |
 | 20 | Hasta kurucuları ve TC doğrulaması | Geçti |
+| 21 | İade: stok geri girer, reçete yeniden kullanılabilir, ikinci iade reddedilir | Geçti |
+| 22 | Kalfa iade alamaz ve sipariş veremez | Geçti |
+| 23 | Sipariş önerisi kritik stokları getirir; teslim alınınca stok ve alış fiyatı güncellenir | Geçti |
+| 24 | Bekleyen sipariş iptal edilir, teslim alınmış sipariş iptal edilemez | Geçti |
+| 25 | Kullanıcı yönetimi yetkileri ve şifre değiştirme | Geçti |
+| 26 | Dönem raporu: ciro, SGK payı ve kâr (28,40 + 113,60 - 102,24 = 39,76 TL) | Geçti |
+| 27 | Satış ve stok girişi stok hareketlerine yazılır | Geçti |
+| 28 | Zengin örnek veri: 60 ilaç, 25 hasta, 5 tedarikçi, 90 günlük satış; TC'ler geçerli | Geçti |
+| 29 | Karekod (GS1) çözümleme: GTIN, seri, parti, SKT; GS ayırıcılı, parantezli ve `]d2` önekli biçimler | Geçti |
+| 30 | Düz EAN-13 barkod ve 14 haneli GTIN tanınır; hatalı karekod reddedilir | Geçti |
+| 31 | Karekoddan okunan barkodla ilaç bulunur | Geçti |
+| 32 | Üretilen QR kod bağımsız bir okuyucuyla geri okunur (sürüm 1–10) | Geçti |
 
-Bu sonuçlar geliştirme ortamında (Linux, Mono 6.8) alınmıştır. Windows'ta `bin\Testler.exe` ile yeniden çalıştırılabilir.
+01–20 ilk olarak geliştirme ortamında (Linux, Mono 6.8) çalıştırıldı. 32 testin tamamı Windows 11'de `bin\Testler.exe` ile yeniden çalıştırıldı ve geçti.

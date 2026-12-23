@@ -26,7 +26,8 @@ CREATE TABLE Ilaclar (
     StokMiktari   INTEGER NOT NULL CHECK (StokMiktari >= 0),
     KritikStok    INTEGER NOT NULL DEFAULT 10 CHECK (KritikStok >= 0),
     SonKullanma   TEXT NOT NULL,
-    TedarikciId   INTEGER REFERENCES Tedarikciler(Id)
+    TedarikciId   INTEGER REFERENCES Tedarikciler(Id),
+    AlisKurus     INTEGER NOT NULL DEFAULT 0 CHECK (AlisKurus >= 0)
 );
 
 CREATE TABLE Hastalar (
@@ -58,7 +59,10 @@ CREATE TABLE Satislar (
     Tarih       TEXT NOT NULL,
     KullaniciId INTEGER NOT NULL REFERENCES Kullanicilar(Id),
     ReceteId    INTEGER REFERENCES Receteler(Id),
-    ToplamKurus INTEGER NOT NULL CHECK (ToplamKurus >= 0)
+    ToplamKurus INTEGER NOT NULL CHECK (ToplamKurus >= 0),
+    OdemeTuru   TEXT NOT NULL DEFAULT 'Nakit' CHECK (OdemeTuru IN ('Nakit','Kart')),
+    Durum       TEXT NOT NULL DEFAULT 'Tamam' CHECK (Durum IN ('Tamam','Iade')),
+    IadeTarihi  TEXT
 );
 
 CREATE TABLE SatisKalemleri (
@@ -66,7 +70,9 @@ CREATE TABLE SatisKalemleri (
     SatisId         INTEGER NOT NULL REFERENCES Satislar(Id),
     IlacId          INTEGER NOT NULL REFERENCES Ilaclar(Id),
     Adet            INTEGER NOT NULL CHECK (Adet > 0),
-    BirimFiyatKurus INTEGER NOT NULL CHECK (BirimFiyatKurus >= 0)
+    BirimFiyatKurus INTEGER NOT NULL CHECK (BirimFiyatKurus >= 0),
+    SgkKurus        INTEGER NOT NULL DEFAULT 0,   -- kutu başına SGK'nın ödediği kısım
+    AlisKurus       INTEGER NOT NULL DEFAULT 0    -- satış anındaki alış fiyatı (kâr hesabı)
 );
 
 CREATE INDEX IX_Satislar_Tarih ON Satislar(Tarih);

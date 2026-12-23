@@ -31,13 +31,13 @@ namespace EczaneStokSatis
 
                 FlowLayoutPanel d = new FlowLayoutPanel();
                 d.Controls.Add(Arayuz.Dugme("Listeye ekle", delegate { ListeyeEkle(); }));
-                d.Controls.Add(Arayuz.Dugme("Listeyi boşalt", delegate { Bosalt(); }));
+                d.Controls.Add(Arayuz.IkinciDugme("Listeyi boşalt", delegate { Bosalt(); }));
                 d.Controls.Add(Arayuz.Dugme("Reçeteyi kaydet", delegate { Kaydet(); }));
                 TableLayoutPanel alanlar = Arayuz.Alanlar("Reçete no", no, "Hasta", hasta, "Doktor", doktor, "Tarih", tarih,
                                                           "İlaç", ilac, "Adet", adet, "", d);
                 liste.Dock = DockStyle.Fill;
                 alanlar.Controls.Add(liste, 1, 7);
-                SagPanel(alanlar, 400);
+                SagPanel(alanlar, 420, "Yeni reçete");
             }
             Load += delegate { Arayuz.Dene(Yenile); };
         }
@@ -64,9 +64,10 @@ namespace EczaneStokSatis
 
         private void Yenile()
         {
-            tablo.DataSource = Servis.Receteler();
+            tablo.DataSource = Arayuz.TarihYap(Servis.Receteler(), "Tarih", "dd.MM.yyyy");
             Arayuz.Gizle(tablo, "Id");
             Arayuz.Basliklar(tablo, "ReceteNo", "Reçete no", "Kullanildi", "Kullanıldı", "Ilaclar", "İlaçlar");
+            Arayuz.Agirlik(tablo, "ReceteNo", 70, "Kullanildi", 60, "Ilaclar", 280);
         }
     }
 }

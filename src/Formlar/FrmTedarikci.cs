@@ -13,10 +13,10 @@ namespace EczaneStokSatis
         {
             FlowLayoutPanel d = new FlowLayoutPanel();
             d.Controls.Add(Arayuz.Dugme("Ekle", delegate { Kaydet(0); }));
-            d.Controls.Add(Arayuz.Dugme("Güncelle", delegate { SecimGerekli(); Kaydet(seciliId); }));
-            d.Controls.Add(Arayuz.Dugme("Sil", delegate { SecimGerekli(); if (Arayuz.Sor(ad.Text + " silinsin mi?")) { Servis.TedarikciSil(seciliId); Yenile(); } }));
+            d.Controls.Add(Arayuz.IkinciDugme("Güncelle", delegate { SecimGerekli(); Kaydet(seciliId); }));
+            d.Controls.Add(Arayuz.TehlikeDugme("Sil", delegate { SecimGerekli(); if (Arayuz.Sor(ad.Text + " silinsin mi?")) { Servis.TedarikciSil(seciliId); Yenile(); } }));
             Controls.Add(tablo);
-            SagPanel(Arayuz.Alanlar("Ad", ad, "Telefon", telefon, "Adres", adres, "", d), 400);
+            SagPanel(Arayuz.Alanlar("Ad", ad, "Telefon", telefon, "Adres", adres, "", d), 420, "Tedarikçi bilgileri");
             tablo.CellClick += delegate(object o, DataGridViewCellEventArgs e)
             {
                 if (e.RowIndex < 0) return;

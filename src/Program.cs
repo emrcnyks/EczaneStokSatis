@@ -14,13 +14,23 @@ namespace EczaneStokSatis
             Arayuz.Dene(delegate
             {
                 string veri = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "veri");
-                using (VeriTabani vt = new VeriTabani(Path.Combine(veri, "eczane.db")))
+                using (VeriTabani vt = new VeriTabani(Path.Combine(veri, "eczane.db"), true))
                 {
                     EczaneServisi s = new EczaneServisi(vt);
-                    using (FrmGiris g = new FrmGiris(s))
+                    // "Oturumu kapat" seçilirse giriş ekranına dönülür.
+                    while (true)
                     {
-                        if (g.ShowDialog() != DialogResult.OK) return;
-                        Application.Run(new FrmAna(s, g.Giren, Path.Combine(veri, "islem_log.txt")));
+                        Kullanici k;
+                        using (FrmGiris g = new FrmGiris(s))
+                        {
+                            if (g.ShowDialog() != DialogResult.OK) return;
+                            k = g.Giren;
+                        }
+                        using (FrmAna a = new FrmAna(s, k, Path.Combine(veri, "islem_log.txt")))
+                        {
+                            Application.Run(a);
+                            if (!a.OturumKapatildi) return;
+                        }
                     }
                 }
             });

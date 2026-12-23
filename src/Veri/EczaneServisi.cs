@@ -13,10 +13,23 @@ namespace EczaneStokSatis
         public bool YoneticiMi { get { return Rol == "Yonetici"; } }
         /// <summary>İlaç, tedarikçi ve reçete kaydını kalfa değiştiremez.</summary>
         public bool KayitDegistirebilir { get { return Rol != "Kalfa"; } }
+
+        /// <summary>Ekranda gösterilecek Türkçe rol adı.</summary>
+        public string RolAdi { get { return RolGoster(Rol); } }
+
+        public static string RolGoster(string rol)
+        {
+            switch (rol)
+            {
+                case "Yonetici": return "Yönetici";
+                case "Eczaci": return "Eczacı";
+                default: return rol;
+            }
+        }
     }
 
     /// <summary>Formların kullandığı iş katmanı. Sorgular ve satış akışı burada toplanır.</summary>
-    public class EczaneServisi
+    public partial class EczaneServisi
     {
         private readonly VeriTabani vt;
         public EczaneServisi(VeriTabani vt) { this.vt = vt; }
@@ -37,7 +50,7 @@ namespace EczaneStokSatis
         {
             DataTable t = vt.Sorgu(
                 "SELECT i.Id, i.Barkod, i.Ad, i.EtkenMadde, i.Receteli, i.FiyatKurus, i.KampanyaYuzde, " +
-                "i.StokMiktari, i.KritikStok, i.SonKullanma, i.TedarikciId, t.Ad AS Tedarikci " +
+                "i.StokMiktari, i.KritikStok, i.SonKullanma, i.TedarikciId, t.Ad AS Tedarikci, i.AlisKurus " +
                 "FROM Ilaclar i LEFT JOIN Tedarikciler t ON t.Id = i.TedarikciId ORDER BY i.Ad");
             // SQLite'ın LIKE'ı İ/ı ve Ş/ş harflerini eşleştirmediği için süzme burada yapılır.
             string a = Sade(aranan);
@@ -49,9 +62,17 @@ namespace EczaneStokSatis
             return s;
         }
 
-        private static string Sade(object o)
+        /// <summary>Türkçe harf farkını yok sayan arama metni.</summary>
+        public static string Sade(object o)
         {
             return (o ?? "").ToString().Trim().ToLower(CultureInfo.GetCultureInfo("tr-TR")).Replace('ı', 'i');
+        }
+
+        /// <summary>Barkodu tam eşleşen ilaç (Id, Ad, StokMiktari, SonKullanma); yoksa null.</summary>
+        public DataRow IlacBarkodla(string barkod)
+        {
+            DataTable t = vt.Sorgu("SELECT Id, Ad, StokMiktari, SonKullanma FROM Ilaclar WHERE Barkod = ?", (barkod ?? "").Trim());
+            return t.Rows.Count == 0 ? null : t.Rows[0];
         }
 
         /// <summary>Kayda göre doğru türde nesne üretir. Süresi geçmişse SktGecmisException fırlar.</summary>
@@ -64,6 +85,7 @@ namespace EczaneStokSatis
                 new Fiyat((long)r["FiyatKurus"]), Sayi(r["KampanyaYuzde"]), Sayi(r["StokMiktari"]),
                 Sayi(r["KritikStok"]), Tarih(r["SonKullanma"]));
             i.Id = id;
+            i.AlisFiyati = new Fiyat((long)r["AlisKurus"]);
             return i;
         }
 
@@ -78,9 +100,9 @@ namespace EczaneStokSatis
         {
             BarkodKontrol(i.Barkod, 0);
             vt.Calistir("INSERT INTO Ilaclar (Barkod, Ad, EtkenMadde, Receteli, FiyatKurus, KampanyaYuzde, " +
-                "StokMiktari, KritikStok, SonKullanma, TedarikciId) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "StokMiktari, KritikStok, SonKullanma, TedarikciId, AlisKurus) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 i.Barkod, i.Ad, i.EtkenMadde, i is ReceteliIlac, i.ListeFiyati.Kurus, Kampanya(i),
-                i.Stok.Miktar, i.KritikStok, i.SonKullanma, tedarikciId);
+                i.Stok.Miktar, i.KritikStok, i.SonKullanma, tedarikciId, i.AlisFiyati.Kurus);
             return vt.SonId;
         }
 
@@ -88,27 +110,45 @@ namespace EczaneStokSatis
         {
             BarkodKontrol(i.Barkod, id);
             vt.Calistir("UPDATE Ilaclar SET Barkod=?, Ad=?, EtkenMadde=?, Receteli=?, FiyatKurus=?, KampanyaYuzde=?, " +
-                "StokMiktari=?, KritikStok=?, SonKullanma=?, TedarikciId=? WHERE Id=?",
+                "StokMiktari=?, KritikStok=?, SonKullanma=?, TedarikciId=?, AlisKurus=? WHERE Id=?",
                 i.Barkod, i.Ad, i.EtkenMadde, i is ReceteliIlac, i.ListeFiyati.Kurus, Kampanya(i),
-                i.Stok.Miktar, i.KritikStok, i.SonKullanma, tedarikciId, id);
+                i.Stok.Miktar, i.KritikStok, i.SonKullanma, tedarikciId, i.AlisFiyati.Kurus, id);
         }
 
         public void IlacSil(int id)
         {
-            if (vt.Sorgu("SELECT 1 FROM SatisKalemleri WHERE IlacId = ? UNION SELECT 1 FROM ReceteKalemleri WHERE IlacId = ?", id, id).Rows.Count > 0)
-                throw new EczaneException("Satışta veya reçetede kullanılan ilaç silinemez.");
-            vt.Calistir("DELETE FROM Ilaclar WHERE Id = ?", id);
+            if (vt.Sorgu("SELECT 1 FROM SatisKalemleri WHERE IlacId = ? UNION SELECT 1 FROM ReceteKalemleri WHERE IlacId = ? " +
+                         "UNION SELECT 1 FROM SiparisKalemleri WHERE IlacId = ?", id, id, id).Rows.Count > 0)
+                throw new EczaneException("Satışta, reçetede veya siparişte kullanılan ilaç silinemez.");
+            vt.Islem(delegate
+            {
+                vt.Calistir("DELETE FROM StokHareketleri WHERE IlacId = ?", id);
+                vt.Calistir("DELETE FROM Ilaclar WHERE Id = ?", id);
+            });
         }
 
         /// <summary>Depodan gelen miktarı Stok + Stok ile ekler.</summary>
-        public Stok StokGirisi(int ilacId, int adet)
+        public Stok StokGirisi(int ilacId, int adet, Kullanici kullanici = null)
         {
             if (adet <= 0) throw new EczaneException("Giriş adedi sıfırdan büyük olmalıdır.");
             Ilac i = IlacGetir(ilacId);
             Stok yeni = i.Stok + new Stok(adet);
-            vt.Calistir("UPDATE Ilaclar SET StokMiktari = ? WHERE Id = ?", yeni.Miktar, ilacId);
+            vt.Islem(delegate
+            {
+                vt.Calistir("UPDATE Ilaclar SET StokMiktari = ? WHERE Id = ?", yeni.Miktar, ilacId);
+                Hareket(ilacId, "Giris", adet, "Elle stok girişi", kullanici);
+            });
             return yeni;
         }
+
+        /// <summary>Stok hareketi kaydı. Çağıran işlem (transaction) içinde çalışır.</summary>
+        private void Hareket(int ilacId, string tur, int adet, string aciklama, Kullanici kullanici)
+        {
+            vt.Calistir("INSERT INTO StokHareketleri (Tarih, IlacId, Tur, Adet, Aciklama, KullaniciId) VALUES (?,?,?,?,?,?)",
+                Simdi(), ilacId, tur, adet, aciklama, kullanici == null ? (object)null : kullanici.Id);
+        }
+
+        private static string Simdi() { return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); }
 
         private void BarkodKontrol(string barkod, int haricId)
         {
@@ -222,16 +262,20 @@ namespace EczaneStokSatis
 
             vt.Islem(delegate
             {
-                vt.Calistir("INSERT INTO Satislar (Tarih, KullaniciId, ReceteId, ToplamKurus) VALUES (?,?,?,?)",
+                vt.Calistir("INSERT INTO Satislar (Tarih, KullaniciId, ReceteId, ToplamKurus, OdemeTuru) VALUES (?,?,?,?,?)",
                     satis.Tarih.ToString("yyyy-MM-dd HH:mm:ss"), kullanici.Id,
-                    recete == null ? (object)null : recete.Id, satis.Toplam.Kurus);
+                    recete == null ? (object)null : recete.Id, satis.Toplam.Kurus, satis.OdemeTuru);
                 int satisId = vt.SonId;
                 foreach (Ilac ilac in satis.Sepet)
                 {
                     int onceki = ilac.Stok.Miktar;
                     bool kritik = ilac.StoktanDus();       // Stok - Stok
-                    vt.Calistir("INSERT INTO SatisKalemleri (SatisId, IlacId, Adet, BirimFiyatKurus) VALUES (?,?,?,?)",
-                        satisId, ilac.Id, ilac.SepetAdedi, ilac.SatisFiyatiHesapla().Kurus);
+                    Fiyat birim = ilac.SatisFiyatiHesapla();
+                    // Reçeteli ilaçta liste fiyatı ile hastanın ödediği arasındaki farkı SGK öder.
+                    long sgk = ilac is ReceteliIlac ? (ilac.ListeFiyati - birim).Kurus : 0;
+                    vt.Calistir("INSERT INTO SatisKalemleri (SatisId, IlacId, Adet, BirimFiyatKurus, SgkKurus, AlisKurus) VALUES (?,?,?,?,?,?)",
+                        satisId, ilac.Id, ilac.SepetAdedi, birim.Kurus, sgk, ilac.AlisFiyati.Kurus);
+                    Hareket(ilac.Id, "Satis", -ilac.SepetAdedi, "Satış no " + satisId, kullanici);
                     // Stok, sepete eklendikten sonra başka yerden değiştiyse satış geri alınır.
                     if (vt.Calistir("UPDATE Ilaclar SET StokMiktari = ? WHERE Id = ? AND StokMiktari = ?",
                                     ilac.Stok.Miktar, ilac.Id, onceki) != 1)
@@ -259,14 +303,14 @@ namespace EczaneStokSatis
         public DataTable GunlukSatis(DateTime gun)
         {
             return vt.Sorgu("SELECT s.Id AS SatisNo, substr(s.Tarih, 12, 5) AS Saat, k.KullaniciAdi AS Kullanici, " +
-                "(SELECT SUM(Adet) FROM SatisKalemleri WHERE SatisId = s.Id) AS Kutu, s.ToplamKurus FROM Satislar s " +
+                "(SELECT SUM(Adet) FROM SatisKalemleri WHERE SatisId = s.Id) AS Kutu, s.OdemeTuru AS Odeme, " +
+                "CASE s.Durum WHEN 'Iade' THEN 'İade edildi' ELSE 'Tamam' END AS Durum, s.ToplamKurus FROM Satislar s " +
                 "JOIN Kullanicilar k ON k.Id = s.KullaniciId WHERE substr(s.Tarih, 1, 10) = ? ORDER BY s.Id", gun);
         }
 
         public DataTable EnCokSatilanlar()
         {
-            return vt.Sorgu("SELECT i.Ad, SUM(k.Adet) AS ToplamAdet, SUM(k.Adet * k.BirimFiyatKurus) AS ToplamKurus " +
-                "FROM SatisKalemleri k JOIN Ilaclar i ON i.Id = k.IlacId GROUP BY i.Id ORDER BY ToplamAdet DESC, i.Ad LIMIT 10");
+            return EnCokSatilanlar(new DateTime(2000, 1, 1), DateTime.Today, 10);
         }
 
         public DataTable KritikStoklar()

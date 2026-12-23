@@ -45,3 +45,6 @@ INSERT INTO ReceteKalemleri (ReceteId, IlacId, Adet) VALUES
   (1,11,2),(1,16,1),
   (2,13,2),(2,14,1),(2,20,1),
   (3,19,1);
+
+-- Alış fiyatı: liste fiyatının %72'si (kâr raporu için).
+UPDATE Ilaclar SET AlisKurus = FiyatKurus * 72 / 100;

@@ -19,6 +19,18 @@ namespace EczaneStokSatis
         public List<Ilac> Sepet { get; private set; }
         public bool Tamamlandi { get; set; }
 
+        /// <summary>"Nakit" veya "Kart".</summary>
+        public string OdemeTuru
+        {
+            get { return odemeTuru; }
+            set
+            {
+                if (value != "Nakit" && value != "Kart") throw new EczaneException("Ödeme türü Nakit veya Kart olmalıdır.");
+                odemeTuru = value;
+            }
+        }
+        private string odemeTuru = "Nakit";
+
         public Satis(string kullanici, string logDosyasi)
         {
             Kullanici = kullanici;

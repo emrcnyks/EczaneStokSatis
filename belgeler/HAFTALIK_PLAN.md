@@ -39,3 +39,15 @@ Commit'ler plandaki haftalara göre ayrılmıştır; tarihleri gerçek yükleme 
 - [x] Rapor → `belgeler/RAPOR.md`
 - [x] Veritabanı yedeği → `veritabani/yedek/eczane_yedek.db`
 - [ ] 5–7 dakikalık demo → akışı `belgeler/DEMO.md` içinde, sunumu öğrenci yapacak
+
+## Ek geliştirmeler (plan sonrası)
+- [x] Yeni arayüz: simgeli menü, giriş ekranı, ana sayfa kartları ve ciro grafiği → `src/Formlar/FrmAna.cs`, `FrmAnaSayfa.cs`, `Bilesenler.cs`
+- [x] Satış geçmişi, iade ve fiş yazdırma; nakit/kart → `FrmSatisGecmisi.cs`, `FisYazdirici.cs`, `EczaneServisi.SatisIade`
+- [x] Tedarikçiye sipariş ve mal kabul → `src/Siniflar/Siparis.cs`, `FrmSiparis.cs`
+- [x] Stok hareketleri kaydı → `veritabani/03_ek_tablolar.sql`
+- [x] Kullanıcı yönetimi ve şifre değiştirme → `FrmKullanici.cs`
+- [x] Dönem raporları (ciro, SGK payı, kâr), CSV dışa aktarma → `FrmRapor.cs`, `src/Veri/EczaneServisiEk.cs`
+- [x] 90 günlük örnek satış verisi → `src/Veri/OrnekVeri.cs`
+- [x] 8 yeni test (toplam 28)
+- [x] Telefonu barkod/karekod okuyucu olarak kullanma (yerel HTTPS sunucusu, QR kod üretici, GS1 karekod çözücü) → `TelefonSunucusu.cs`, `TelefonSayfasi.cs`, `FrmTelefon.cs`, `QrKod.cs`, `src/Siniflar/Karekod.cs`
+- [x] 4 yeni test (toplam 32)
