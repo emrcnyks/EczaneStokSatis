@@ -53,7 +53,7 @@ Görüntüler ilk sürüme aittir ve geliştirme ortamında (Mono) alınmıştı
 | ![En çok satılan](ekran_goruntuleri/en_cok_satilan.png) En çok satılanlar | ![Tedarikçi](ekran_goruntuleri/tedarikci.png) Tedarikçi kaydı |
 
 ## 8. Test
-32 senaryonun tamamı geçti: [TEST_SENARYOSU.md](TEST_SENARYOSU.md)
+33 senaryonun tamamı geçti: [TEST_SENARYOSU.md](TEST_SENARYOSU.md)
 
 ## 9. Kapsam dışı
 KDV ayrımı, aynı ilacın farklı partileri (lot bazlı SKT) ve Medula/İTS bağlantısı yoktur.

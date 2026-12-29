@@ -19,6 +19,7 @@ namespace EczaneStokSatis
     {
         public bool Tamam;
         public string Mesaj;
+        public string Veri;          // yalnızca telefonla girişte: yeni eşleşme anahtarı
         public KodSonucu(bool tamam, string mesaj) { Tamam = tamam; Mesaj = mesaj; }
     }
 
@@ -33,7 +34,8 @@ namespace EczaneStokSatis
         private readonly X509Certificate2 sertifika;
         private readonly Control arayuz;
         private readonly Func<string, KodSonucu> isleyici;
-        private readonly string jeton;
+        private readonly string sayfa;
+        private volatile string jeton;
         private volatile bool kapandi;
 
         public string Adres { get; private set; }
@@ -42,14 +44,14 @@ namespace EczaneStokSatis
 
         /// <param name="arayuz">Kodlar bu kontrolün iş parçacığında işlenir.</param>
         /// <param name="isleyici">Okunan ham kodu işleyip sonucu döndürür.</param>
-        public TelefonSunucusu(string sertifikaDosyasi, Control arayuz, Func<string, KodSonucu> isleyici)
+        /// <param name="sayfa">Telefonda açılacak sayfa; verilmezse kod okuyucu.</param>
+        public TelefonSunucusu(string sertifikaDosyasi, Control arayuz, Func<string, KodSonucu> isleyici, string sayfa = null)
         {
+            this.sayfa = sayfa ?? TelefonSayfasi.Html;
             this.arayuz = arayuz;
             this.isleyici = isleyici;
             sertifika = SertifikaYukle(sertifikaDosyasi);
-            byte[] rastgele = new byte[6];
-            using (RandomNumberGenerator r = RandomNumberGenerator.Create()) r.GetBytes(rastgele);
-            jeton = BitConverter.ToString(rastgele).Replace("-", "").ToLowerInvariant();
+            jeton = JetonUret();
 
             for (int p = 8443; p < 8453 && dinleyici == null; p++)
             {
@@ -78,6 +80,21 @@ namespace EczaneStokSatis
             t.IsBackground = true;
             t.Name = "Telefon okuyucu";
             t.Start();
+        }
+
+        private static string JetonUret()
+        {
+            byte[] rastgele = new byte[8];
+            using (RandomNumberGenerator r = RandomNumberGenerator.Create()) r.GetBytes(rastgele);
+            return BitConverter.ToString(rastgele).Replace("-", "").ToLowerInvariant();
+        }
+
+        /// <summary>Adresi değiştirir; önceki QR kod o anda geçersiz olur.</summary>
+        public void JetonYenile()
+        {
+            string eski = jeton;
+            jeton = JetonUret();
+            Adres = Adres.Replace(eski, jeton);
         }
 
         private string AdresYap(IPAddress ip) { return "https://" + ip + ":" + Port + "/t/" + jeton + "/"; }
@@ -207,7 +224,7 @@ namespace EczaneStokSatis
         {
             string kok = "/t/" + jeton;
             if (yol == kok) { Yaz(s, "301 Moved Permanently", "text/plain", "", "Location: " + kok + "/\r\n"); return; }
-            if (yontem == "GET" && yol == kok + "/") { Yaz(s, "200 OK", "text/html; charset=utf-8", TelefonSayfasi.Html); return; }
+            if (yontem == "GET" && yol == kok + "/") { Yaz(s, "200 OK", "text/html; charset=utf-8", sayfa); return; }
             if (yontem == "POST" && yol == kok + "/kod")
             {
                 KodSonucu sonuc;
@@ -218,7 +235,8 @@ namespace EczaneStokSatis
                 }
                 catch (Exception e) { sonuc = new KodSonucu(false, "Bilgisayar kodu işleyemedi: " + e.Message); }
                 Yaz(s, "200 OK", "application/json; charset=utf-8",
-                    "{\"ok\":" + (sonuc.Tamam ? "true" : "false") + ",\"mesaj\":\"" + Json(sonuc.Mesaj) + "\"}");
+                    "{\"ok\":" + (sonuc.Tamam ? "true" : "false") + ",\"mesaj\":\"" + Json(sonuc.Mesaj) + "\"" +
+                    (sonuc.Veri == null ? "" : ",\"veri\":\"" + Json(sonuc.Veri) + "\"") + "}");
                 return;
             }
             if (yol.StartsWith("/t/"))

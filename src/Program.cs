@@ -21,7 +21,7 @@ namespace EczaneStokSatis
                     while (true)
                     {
                         Kullanici k;
-                        using (FrmGiris g = new FrmGiris(s))
+                        using (FrmGiris g = new FrmGiris(s, Path.Combine(veri, "telefon_sertifika.pfx")))
                         {
                             if (g.ShowDialog() != DialogResult.OK) return;
                             k = g.Giren;

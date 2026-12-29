@@ -29,5 +29,12 @@ CREATE TABLE IF NOT EXISTS StokHareketleri (
     KullaniciId INTEGER REFERENCES Kullanicilar(Id)
 );
 
+-- QR ile giriş için eşleştirilmiş telefonlar. Anahtarın kendisi değil, SHA-256 özeti tutulur.
+CREATE TABLE IF NOT EXISTS TelefonEslesmeleri (
+    AnahtarOzeti TEXT PRIMARY KEY,
+    KullaniciId  INTEGER NOT NULL REFERENCES Kullanicilar(Id) ON DELETE CASCADE,
+    Tarih        TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS IX_StokHareketleri_Tarih ON StokHareketleri(Tarih);
 CREATE INDEX IF NOT EXISTS IX_SatisKalemleri_Ilac ON SatisKalemleri(IlacId);

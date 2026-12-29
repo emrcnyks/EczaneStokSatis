@@ -208,6 +208,38 @@ namespace EczaneStokSatis
             YoneticiGerekli(yapan);
             SifreKontrol(yeni);
             vt.Calistir("UPDATE Kullanicilar SET SifreOzeti = ? WHERE Id = ?", Sifreleme.OzetOlustur(yeni), id);
+            EslesmeleriSil(id);
+        }
+
+        // ---- Telefonla (QR) giriş ----
+        /// <summary>Telefon için yeni bir anahtar üretir. Anahtar yalnızca telefonda, özeti veritabanında durur.</summary>
+        public string TelefonEslestir(Kullanici k)
+        {
+            string anahtar = Sifreleme.AnahtarUret();
+            vt.Calistir("INSERT INTO TelefonEslesmeleri (AnahtarOzeti, KullaniciId, Tarih) VALUES (?,?,?)",
+                Sifreleme.AnahtarOzeti(anahtar), k.Id, Simdi());
+            return anahtar;
+        }
+
+        /// <summary>Anahtarın ait olduğu kullanıcı; eşleşme yoksa null.</summary>
+        public Kullanici TelefonKullanicisi(string anahtar)
+        {
+            DataTable t = vt.Sorgu("SELECT k.Id, k.KullaniciAdi, k.Rol FROM TelefonEslesmeleri e " +
+                "JOIN Kullanicilar k ON k.Id = e.KullaniciId WHERE e.AnahtarOzeti = ?", Sifreleme.AnahtarOzeti(anahtar));
+            if (t.Rows.Count == 0) return null;
+            DataRow r = t.Rows[0];
+            return new Kullanici { Id = Sayi(r["Id"]), Ad = (string)r["KullaniciAdi"], Rol = (string)r["Rol"] };
+        }
+
+        public void TelefonUnut(string anahtar)
+        {
+            vt.Calistir("DELETE FROM TelefonEslesmeleri WHERE AnahtarOzeti = ?", Sifreleme.AnahtarOzeti(anahtar));
+        }
+
+        /// <summary>Şifre değişince kullanıcının bütün telefonları yeniden eşleşmek zorundadır.</summary>
+        private void EslesmeleriSil(int kullaniciId)
+        {
+            vt.Calistir("DELETE FROM TelefonEslesmeleri WHERE KullaniciId = ?", kullaniciId);
         }
 
         /// <summary>Kullanıcının kendi şifresini değiştirmesi; mevcut şifre doğrulanır.</summary>
@@ -217,6 +249,7 @@ namespace EczaneStokSatis
             catch (EczaneException) { throw new EczaneException("Mevcut şifre hatalı."); }
             SifreKontrol(yeni);
             vt.Calistir("UPDATE Kullanicilar SET SifreOzeti = ? WHERE Id = ?", Sifreleme.OzetOlustur(yeni), k.Id);
+            EslesmeleriSil(k.Id);
         }
 
         public void KullaniciSil(int id, Kullanici yapan)

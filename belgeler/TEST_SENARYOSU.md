@@ -1,4 +1,4 @@
-# Test senaryosu (32 madde)
+# Test senaryosu (33 madde)
 
 Testler `testler/TestProgrami.cs` içindedir. Her biri geçici ve boş bir veritabanında çalışır.
 
@@ -36,5 +36,6 @@ Testler `testler/TestProgrami.cs` içindedir. Her biri geçici ve boş bir verit
 | 30 | Düz EAN-13 barkod ve 14 haneli GTIN tanınır; hatalı karekod reddedilir | Geçti |
 | 31 | Karekoddan okunan barkodla ilaç bulunur | Geçti |
 | 32 | Üretilen QR kod bağımsız bir okuyucuyla geri okunur (sürüm 1–10) | Geçti |
+| 33 | Telefonla giriş: eşleşen telefon tanınır, anahtar açık saklanmaz, şifre değişince eşleşme kalkar | Geçti |
 
-01–20 ilk olarak geliştirme ortamında (Linux, Mono 6.8) çalıştırıldı. 32 testin tamamı Windows 11'de `bin\Testler.exe` ile yeniden çalıştırıldı ve geçti.
+01–20 ilk olarak geliştirme ortamında (Linux, Mono 6.8) çalıştırıldı. 01–32 Windows 11'de `bin\Testler.exe` ile yeniden çalıştırıldı ve geçti. 33 geliştirme ortamında geçti.

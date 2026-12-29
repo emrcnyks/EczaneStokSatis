@@ -12,6 +12,7 @@ C# Windows Forms ve SQLite ile yazılmış, ilaç stoğunu, son kullanma tarihle
 - **Kayıtlar:** ilaç (alış ve satış fiyatı), reçete, hasta (arama), tedarikçi.
 - **Kullanıcılar:** yönetici kullanıcı ekler, şifre sıfırlar, siler; herkes kendi şifresini değiştirebilir. Oturum kapatıp başka kullanıcıyla girilebilir.
 - **Telefon okuyucu:** telefonun kamerası barkod ve karekod (GS1 DataMatrix/QR) okuyucu olur; telefona uygulama kurulmaz. Ekrandaki QR okutulur, okunan kutu Satış sayfasında sepete eklenir, İlaçlar sayfasında seçilir. Karekoddaki SKT geçmişse kutu reddedilir.
+- **Telefonla giriş (QR):** giriş ekranında **Telefonla gir (QR)** seçilir, kod telefonla okutulur ve telefonda onaylanır. Telefon ilk seferde şifreyle eşleşir. Kod 2 dakika geçerli ve tek kullanımlıktır; şifre değişince eşleşme kalkar.
 - **Kısayollar:** F1–F9 menüdeki sayfaları açar.
 
 ## Çalıştırma (Windows 10/11, 64 bit)
@@ -44,7 +45,7 @@ Bunlar yalnızca deneme hesaplarıdır. Örnek kişiler, barkodlar ve fiyatlar u
 
 ## Testler
 
-`bin\Testler.exe` 32 maddelik test senaryosunu çalıştırır.
+`bin\Testler.exe` 33 maddelik test senaryosunu çalıştırır.
 
 ## Klasörler
 
@@ -54,7 +55,7 @@ Bunlar yalnızca deneme hesaplarıdır. Örnek kişiler, barkodlar ve fiyatlar u
 | `src/Veri` | VeriTabani, sorgular, satış/iade/sipariş akışı, raporlar, örnek veri üretimi |
 | `src/Formlar` | Windows Forms ekranları |
 | `veritabani` | SQL scriptleri ve veritabanı yedeği |
-| `testler` | 32 test |
+| `testler` | 33 test |
 | `belgeler` | Analiz, haftalık plan, rapor, test senaryosu, demo |
 
 Haftalık planın durumu: [belgeler/HAFTALIK_PLAN.md](belgeler/HAFTALIK_PLAN.md)

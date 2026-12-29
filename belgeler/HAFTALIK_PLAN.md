@@ -51,3 +51,4 @@ Commit'ler plandaki haftalara göre ayrılmıştır; tarihleri gerçek yükleme 
 - [x] 8 yeni test (toplam 28)
 - [x] Telefonu barkod/karekod okuyucu olarak kullanma (yerel HTTPS sunucusu, QR kod üretici, GS1 karekod çözücü) → `TelefonSunucusu.cs`, `TelefonSayfasi.cs`, `FrmTelefon.cs`, `QrKod.cs`, `src/Siniflar/Karekod.cs`
 - [x] 4 yeni test (toplam 32)
+- [x] Telefonla QR giriş (tek kullanımlık kod, telefon eşleştirme) ve 1 yeni test (toplam 33) → `FrmGiris.cs`, `GirisSayfasi.cs`

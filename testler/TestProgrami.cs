@@ -5,7 +5,7 @@ using System.IO;
 
 namespace EczaneStokSatis
 {
-    /// <summary>32 maddelik test senaryosu. Her test boş ve geçici bir veritabanında çalışır.</summary>
+    /// <summary>33 maddelik test senaryosu. Her test boş ve geçici bir veritabanında çalışır.</summary>
     internal static class TestProgrami
     {
         private static int no, basarisiz;
@@ -148,6 +148,16 @@ namespace EczaneStokSatis
                     Esit(metin, QrTest.Oku(q));
                 }
                 Bekle<EczaneException>(delegate { QrKod.Uret(new string('x', 300)); }); });
+
+            Test("Telefonla giriş: eşleşen telefon tanınır, anahtar açık saklanmaz, şifre değişince eşleşme kalkar", delegate {
+                Kullanici y = s.GirisYap("yonetici", "1234");
+                string a = s.TelefonEslestir(k), b = s.TelefonEslestir(y);
+                Dogru(a != b); Esit("eczaci", s.TelefonKullanicisi(a).Ad); Esit("Yonetici", s.TelefonKullanicisi(b).Rol);
+                Dogru(s.TelefonKullanicisi("") == null && s.TelefonKullanicisi("yanlis") == null);
+                Esit(0, vt.Sorgu("SELECT 1 FROM TelefonEslesmeleri WHERE AnahtarOzeti = ?", a).Rows.Count);
+                s.TelefonUnut(b); Dogru(s.TelefonKullanicisi(b) == null);
+                s.KendiSifreniDegistir(k, "1234", "5678"); Dogru(s.TelefonKullanicisi(a) == null);
+                string c = s.TelefonEslestir(k); s.SifreSifirla(k.Id, "9999", y); Dogru(s.TelefonKullanicisi(c) == null); });
 
             Console.WriteLine();
             Console.WriteLine("Sonuç: " + (no - basarisiz) + "/" + no + " başarılı");

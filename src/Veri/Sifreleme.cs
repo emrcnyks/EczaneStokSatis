@@ -25,6 +25,20 @@ namespace EczaneStokSatis
             return fark == 0;
         }
 
+        /// <summary>Eşleştirilen telefona verilen 256 bitlik rastgele anahtar.</summary>
+        public static string AnahtarUret()
+        {
+            byte[] b = new byte[32];
+            using (RandomNumberGenerator r = RandomNumberGenerator.Create()) r.GetBytes(b);
+            return Convert.ToBase64String(b);
+        }
+
+        public static string AnahtarOzeti(string anahtar)
+        {
+            using (SHA256 h = SHA256.Create())
+                return Convert.ToBase64String(h.ComputeHash(System.Text.Encoding.UTF8.GetBytes(anahtar ?? "")));
+        }
+
         private static byte[] Hesapla(string sifre, byte[] tuz)
         {
             using (Rfc2898DeriveBytes d = new Rfc2898DeriveBytes(sifre, tuz, Tekrar)) return d.GetBytes(32);
