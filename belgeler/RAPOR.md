@@ -42,7 +42,11 @@ C# (.NET Framework 4.8), Windows Forms ve SQLite. SQLite için Windows ile gelen
 Haftalık plan tamamlandıktan sonra eklenenler: ana sayfa (özet kartları, 14 günlük ciro grafiği), satış geçmişi, iade, fiş yazdırma, nakit/kart, tedarikçi siparişi ve mal kabul, stok hareketleri, kullanıcı yönetimi, dönem raporları ve CSV dışa aktarma, 90 günlük örnek satış verisi. Ayrıca telefon barkod/karekod okuyucu olarak kullanılabilir: program yerel ağda kendinden imzalı sertifikalı küçük bir HTTPS sunucusu açar, bağlantı adresini kendi yazdığımız QR kod üreticisiyle ekrana çizer; telefondan gelen GS1 karekodu çözülür (GTIN, seri, parti, SKT) ve SKT'si geçmiş kutu satışa alınmaz.
 
 ## 7. Ekran görüntüleri
-Görüntüler ilk sürüme aittir ve geliştirme ortamında (Mono) alınmıştır; yeni arayüz bunlardan farklı görünür.
+Programın kullanımını gösteren video (87 saniye): [tanitim.mp4](tanitim.mp4). Aşağıdaki görüntüler aynı Windows 11 kaydından alınmıştır.
+
+![Giriş](ekran_goruntuleri/ekran_giris.png)
+
+Giriş: şifreyle veya telefondan QR kod okutarak
 
 | | |
 |---|---|
